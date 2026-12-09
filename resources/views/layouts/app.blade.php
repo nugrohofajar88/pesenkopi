@@ -3,7 +3,8 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Pesenkopi') — {{ config('app.name') }}</title>
+    <title>@yield('title', 'Nafcaff') — {{ config('app.name') }}</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/nafcaff-logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,8 +71,8 @@
     <header class="sticky top-0 z-40 bg-surface/95 backdrop-blur-xl border-b border-outline-variant/40">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
             <a href="{{ route('menu.index') }}" class="flex items-center gap-2.5 min-w-0">
-                <div class="w-9 h-9 rounded-full bg-surface-container-low border border-outline-variant flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-primary text-[20px]" style="font-variation-settings: 'FILL' 1;">local_cafe</span>
+                <div class="w-9 h-9 rounded-xl overflow-hidden border border-outline-variant shrink-0">
+                    <img src="{{ asset('images/nafcaff-logo.png') }}" alt="{{ config('app.name') }}" class="w-full h-full object-cover">
                 </div>
                 <span class="font-bold text-lg text-on-surface truncate">{{ config('app.name') }}</span>
             </a>
