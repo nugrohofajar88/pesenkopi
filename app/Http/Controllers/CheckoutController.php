@@ -67,6 +67,10 @@ class CheckoutController extends Controller
             'fulfillmentMethod' => $validated['fulfillment_method'],
             'deliveryAddress' => $validated['delivery_address'] ?? null,
             'items' => $snapshotItems,
+            // Cuma terisi kalau admin pakai mode notifikasi "manual" (lihat
+            // AGENTS.md simple-pos-backoffice) - customer sendiri yg kirim via WA
+            // supaya ada jejak chat di sisi customer juga, gak cuma gateway admin.
+            'whatsappUrl' => $result['whatsappUrl'] ?? null,
         ]);
 
         $cart->clear();
