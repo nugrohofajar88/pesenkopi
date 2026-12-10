@@ -1,25 +1,23 @@
 @extends('layouts.app')
 
-@section('title', 'Pesanan ' . $orderNumber)
+@section('title', 'Pesanan Siap Dikirim')
 
 @section('content')
     <div class="max-w-lg mx-auto">
         <div class="bg-surface-container-low border border-outline-variant rounded-2xl p-6 text-center mb-5">
             <div class="w-14 h-14 rounded-full bg-primary-container/20 border border-primary-container flex items-center justify-center mx-auto mb-3">
-                <span class="material-symbols-outlined text-primary text-[28px]">check_circle</span>
+                <span class="material-symbols-outlined text-primary text-[28px]">chat</span>
             </div>
-            <h1 class="text-xl font-bold text-on-surface mb-1">Pesanan Berhasil Diterima!</h1>
             @if ($snapshot && ($snapshot['whatsappUrl'] ?? null))
-                <p class="text-sm text-on-surface-variant">Terima kasih, <span class="font-semibold text-on-surface">{{ $snapshot['customerName'] }}</span>. Tekan tombol di bawah buat kirim pesananmu ke admin via WhatsApp, supaya langsung diproses.</p>
+                <h1 class="text-xl font-bold text-on-surface mb-1">Satu Langkah Lagi!</h1>
+                <p class="text-sm text-on-surface-variant">Terima kasih, <span class="font-semibold text-on-surface">{{ $snapshot['customerName'] }}</span>. Tekan tombol di bawah buat kirim pesananmu ke admin via WhatsApp - admin akan balas langsung di chat buat konfirmasi alamat &amp; ongkir (kalau diantar).</p>
             @elseif ($snapshot)
-                <p class="text-sm text-on-surface-variant">Terima kasih, <span class="font-semibold text-on-surface">{{ $snapshot['customerName'] }}</span>. Admin akan segera konfirmasi via WhatsApp.</p>
+                <h1 class="text-xl font-bold text-on-surface mb-1">Belum Bisa Dikirim</h1>
+                <p class="text-sm text-on-surface-variant">Maaf, nomor WA admin belum diatur. Silakan hubungi kedai secara langsung dulu ya.</p>
             @else
-                <p class="text-sm text-on-surface-variant">Admin akan segera konfirmasi pesananmu via WhatsApp.</p>
+                <h1 class="text-xl font-bold text-on-surface mb-1">Sesi Sudah Berakhir</h1>
+                <p class="text-sm text-on-surface-variant">Rincian pesanan sebelumnya sudah tidak tersimpan. Silakan pesan ulang.</p>
             @endif
-            <div class="mt-4 inline-flex items-center gap-2 rounded-xl bg-surface-container-lowest border border-outline-variant px-4 py-2">
-                <span class="text-xs text-on-surface-variant uppercase tracking-wide">Kode Pesanan</span>
-                <span class="font-bold text-primary">#{{ $orderNumber }}</span>
-            </div>
         </div>
 
         @if ($snapshot)
@@ -43,7 +41,7 @@
                     <span class="font-bold text-primary">Rp{{ number_format($snapshot['total'], 0, ',', '.') }}</span>
                 </div>
                 <p class="text-xs text-on-surface-variant mt-1">
-                    {{ $snapshot['fulfillmentMethod'] === 'delivery' ? 'Diantar ke: '.$snapshot['deliveryAddress'].'. Ongkir ditentukan admin & dikabari via WA.' : 'Ambil sendiri di kedai.' }}
+                    {{ $snapshot['fulfillmentMethod'] === 'delivery' ? 'Diantar ke: '.$snapshot['deliveryAddress'].'. Ongkir dikonfirmasi admin lewat chat.' : 'Ambil sendiri di kedai.' }}
                 </p>
             </div>
         @endif

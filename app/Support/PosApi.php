@@ -21,12 +21,14 @@ class PosApi
     }
 
     /**
-     * Bikin order tamu (self-order). $payload sudah dlm bentuk snake_case
-     * sesuai validasi PublicOrderController::store() di backend.
+     * Hitung & format pesanan tamu jadi pesan WA siap-kirim - TIDAK membuat order
+     * apa pun di backend (lihat AGENTS.md simple-pos-backoffice: order baru masuk
+     * sistem cuma kalau admin input manual, setelah nego lewat chat WA). $payload
+     * sudah dlm bentuk snake_case sesuai validasi PublicOrderController::store().
      *
-     * @return array{orderNumber:string,total:int}
+     * @return array{subtotal:int,total:int,whatsappUrl:?string}
      */
-    public function createOrder(array $payload): array
+    public function buildOrderMessage(array $payload): array
     {
         return $this->request('POST', '/public/orders', ['json' => $payload])['data'] ?? [];
     }

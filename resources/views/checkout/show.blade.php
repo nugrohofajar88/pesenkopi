@@ -99,7 +99,7 @@
                     <button type="submit" class="mt-1 w-full rounded-full bg-primary-container text-on-primary-container font-bold py-3">
                         Pesan Sekarang
                     </button>
-                    <p class="text-xs text-center text-on-surface-variant">Pesanan akan dikonfirmasi admin via WhatsApp.</p>
+                    <p class="text-xs text-center text-on-surface-variant">Kamu akan diarahkan buat kirim pesanan ini ke admin via WhatsApp.</p>
                 </form>
             </div>
         </div>

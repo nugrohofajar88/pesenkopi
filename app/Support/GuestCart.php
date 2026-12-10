@@ -146,7 +146,7 @@ class GuestCart
         ));
     }
 
-    /** Payload siap kirim ke PosApi::createOrder() - hanya item yg masih available. */
+    /** Payload siap kirim ke PosApi::buildOrderMessage() - hanya item yg masih available. */
     public function toOrderItems(): array
     {
         return array_values(array_map(

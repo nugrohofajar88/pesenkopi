@@ -23,6 +23,12 @@ class CheckoutController extends Controller
         ]);
     }
 
+    /**
+     * TIDAK pernah bikin order di backend (lihat AGENTS.md simple-pos-backoffice) -
+     * cuma minta dihitung+diformat jadi pesan WA, lalu customer sendiri yg kirim ke
+     * admin dari tombol di halaman konfirmasi. Order beneran masuk sistem nanti
+     * kalau admin input manual di app, setelah deal lewat chat WA itu.
+     */
     public function store(Request $request, GuestCart $cart, PosApi $api): RedirectResponse
     {
         $validated = $request->validate([
@@ -40,7 +46,7 @@ class CheckoutController extends Controller
         $snapshotItems = $cart->hydrated();
 
         try {
-            $result = $api->createOrder([
+            $result = $api->buildOrderMessage([
                 'customer_name' => $validated['customer_name'],
                 'customer_phone' => $validated['customer_phone'],
                 'fulfillment_method' => $validated['fulfillment_method'],
@@ -52,29 +58,20 @@ class CheckoutController extends Controller
             return back()->withInput()->with('error', $e->getMessage());
         }
 
-        $orderNumber = $result['orderNumber'] ?? null;
-
-        if ($orderNumber === null) {
-            return back()->withInput()->with('error', 'Pesanan gagal disimpan, coba lagi.');
-        }
-
         // Disimpan (bukan flash) supaya halaman konfirmasi tetap tampil kalau
-        // customer refresh - tapi tetap sesederhana mungkin (bukan live status).
-        session()->put('order_'.$orderNumber, [
-            'orderNumber' => $orderNumber,
+        // customer refresh - key TETAP (gak ada order_number, karena emang gak
+        // ada order yg dibuat), jadi cuma simpan snapshot checkout TERAKHIR.
+        session()->put('last_order_snapshot', [
             'total' => $result['total'] ?? null,
             'customerName' => $validated['customer_name'],
             'fulfillmentMethod' => $validated['fulfillment_method'],
             'deliveryAddress' => $validated['delivery_address'] ?? null,
             'items' => $snapshotItems,
-            // Cuma terisi kalau admin pakai mode notifikasi "manual" (lihat
-            // AGENTS.md simple-pos-backoffice) - customer sendiri yg kirim via WA
-            // supaya ada jejak chat di sisi customer juga, gak cuma gateway admin.
             'whatsappUrl' => $result['whatsappUrl'] ?? null,
         ]);
 
         $cart->clear();
 
-        return redirect()->route('order.confirmation', ['orderNumber' => $orderNumber]);
+        return redirect()->route('order.confirmation');
     }
 }

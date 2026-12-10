@@ -15,4 +15,4 @@ Route::post('/keranjang/items/{cartId}/hapus', [CartController::class, 'destroy'
 Route::get('/keranjang', [CheckoutController::class, 'show'])->name('checkout.show');
 Route::post('/checkout', [CheckoutController::class, 'store'])->name('checkout.store');
 
-Route::get('/pesanan/{orderNumber}', [OrderConfirmationController::class, 'show'])->name('order.confirmation');
+Route::get('/pesanan-terkirim', [OrderConfirmationController::class, 'show'])->name('order.confirmation');
