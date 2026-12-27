@@ -12,7 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Meta tidak bisa kirim CSRF token - signature-nya divalidasi manual
+        // lewat X-Hub-Signature-256 di InstagramWebhookController::receive().
+        $middleware->validateCsrfTokens(except: [
+            'webhooks/instagram',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

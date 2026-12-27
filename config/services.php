@@ -40,4 +40,11 @@ return [
         'base_url' => env('POS_API_BASE_URL', 'http://localhost:8000/api'),
     ],
 
+    // Instagram Mentions webhook - lihat app/Http/Controllers/InstagramWebhookController.php.
+    'instagram' => [
+        'verify_token' => env('INSTAGRAM_VERIFY_TOKEN'),
+        'app_secret' => env('INSTAGRAM_APP_SECRET'),
+        'unread_token' => env('INSTAGRAM_UNREAD_TOKEN'),
+    ],
+
 ];
